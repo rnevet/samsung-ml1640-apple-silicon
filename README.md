@@ -34,6 +34,32 @@ QUEUE_DESC="Samsung ML-1640"
 
 The printer must be reachable over raw TCP port 9100 (`socket://`).
 
+### Locally connected (USB) instead of network
+
+`install.sh` defaults to a network (`socket://`) printer. If the ML-1640 is
+plugged in over **USB**, the driver install steps are identical — only the queue
+creation differs, because the device URI is a `usb://` path instead of an IP.
+
+1. Plug in the printer, then find its device URI:
+
+   ```bash
+   lpinfo -v | grep -i samsung
+   # e.g. direct usb://Samsung/ML-1640?serial=XXXXXXXX
+   ```
+
+2. Create the queue with that URI and the installed PPD:
+
+   ```bash
+   sudo lpadmin -p ML-1640 -E \
+     -v "usb://Samsung/ML-1640?serial=XXXXXXXX" \
+     -P "/Library/Printers/PPDs/Contents/Resources/Samsung ML-1640 Series.gz" \
+     -D "Samsung ML-1640" -o printer-is-shared=false
+   ```
+
+   (Paste the exact URI from step 1.) Everything else — Rosetta, the driver files,
+   clearing quarantine — is the same; run `install.sh` once for those, or just do
+   the file-install portion and skip the `socket://` queue line.
+
 ## Why this is needed (the gotchas)
 
 - The ML-1640 only speaks **QPDL / SPL2** — it needs the `rastertoqpdl` CUPS filter.
