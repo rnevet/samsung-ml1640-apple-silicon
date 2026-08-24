@@ -8,10 +8,10 @@ Same idea as the [ML-1640 installer](../README.md), for the **Xerox Phaser
 cd phaser-3020
 
 # network printer:
-PRINTER_IP=192.168.178.34 ./install.sh
+PRINTER_IP=192.168.178.34 bash install.sh
 
 # or USB (auto-detected):
-./install.sh
+bash install.sh
 ```
 
 Re-run any time — it's safe to run repeatedly.
@@ -55,7 +55,7 @@ from the official page:
 
 > https://www.support.xerox.com/en-us/product/phaser-3020/content/147163
 
-then either pass its path — `./install.sh ~/Downloads/Xerox_Phaser_3020_Driver_1.06.00.dmg`
+then either pass its path — `bash install.sh ~/Downloads/Xerox_Phaser_3020_Driver_1.06.00.dmg`
 — or just drop the DMG into this folder; the script prefers a local copy.
 (Committing the DMG into this folder also makes the repo self-contained,
 ML-1640-style, if you're comfortable redistributing it.)
@@ -78,7 +78,7 @@ ML-1640-style, if you're comfortable redistributing it.)
 
 ## USB notes
 
-With the printer on USB, run plain `./install.sh` — it finds the device URI
+With the printer on USB, run plain `bash install.sh` — it finds the device URI
 itself. To do it by hand:
 
 ```bash
@@ -94,7 +94,7 @@ sudo lpadmin -p Phaser_3020 -E \
 ## Troubleshooting
 
 - Nothing prints, queue says **“Filter failed”** → quarantine or Rosetta:
-  re-run `./install.sh`, then check `tail -f /var/log/cups/error_log`.
+  re-run `bash install.sh`, then check `tail -f /var/log/cups/error_log`.
 - **`Bad CPU type`** in the log → Rosetta 2 missing:
   `softwareupdate --install-rosetta --agree-to-license`.
 - Queue with the printer's own name keeps reappearing broken → delete it and

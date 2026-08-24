@@ -16,9 +16,9 @@
 # then tries to download it from Xerox.
 #
 # Usage:
-#   PRINTER_IP=192.168.178.34 ./install.sh        # network queue (socket://)
-#   ./install.sh                                  # USB queue (auto-detected)
-#   ./install.sh path/to/Xerox_Phaser_3020_Driver_1.06.00.dmg   # offline DMG
+#   PRINTER_IP=192.168.178.34 bash install.sh        # network queue (socket://)
+#   bash install.sh                                # USB queue (auto-detected)
+#   bash install.sh path/to/Xerox_Phaser_3020_Driver_1.06.00.dmg   # offline DMG
 #
 # If the auto-download fails, fetch the DMG yourself ("Phaser 3020 Mac
 # Driver", 8.6 MB) from
@@ -125,7 +125,7 @@ Download "Phaser 3020 Mac Driver" (Xerox_Phaser_3020_Driver_1.06.00.dmg,
 
 then re-run this script with the file's path:
 
-    ./install.sh ~/Downloads/Xerox_Phaser_3020_Driver_1.06.00.dmg
+    bash install.sh ~/Downloads/Xerox_Phaser_3020_Driver_1.06.00.dmg
 EOF
     exit 1
   fi
@@ -176,7 +176,7 @@ else
 ERROR: no USB Phaser 3020 found and no PRINTER_IP set.
 
   - USB: plug the printer in, power it on, re-run.
-  - Network: re-run as   PRINTER_IP=<printer ip> ./install.sh
+  - Network: re-run as   PRINTER_IP=<printer ip> bash install.sh
     (find the IP in your router's device list, or print the printer's
     configuration report: hold the WPS button ~10 s until it prints).
 EOF
