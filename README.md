@@ -76,6 +76,14 @@ The Rosetta route will fail with `Library not loaded: .../libstdc++.6.dylib` or
 - Build **[foo2zjs](https://github.com/koenkooi/foo2zjs)** from source (has `INSTALL.osx`).
 - Or run the driver on a Linux box/VM (SPLiX / foo2zjs) and print to it over IPP.
 
+## Related: Xerox Phaser 3020
+
+The same treatment for the **Xerox Phaser 3020** — also a Samsung-built
+printer, but a newer SPL generation with no SPLiX fallback — lives in
+[`phaser-3020/`](phaser-3020/): same Rosetta trick, driven by Xerox's
+official driver package instead of a vendored payload (and its Wi-Fi model
+can skip drivers entirely via AirPrint).
+
 ## Credits & licensing
 
 The driver files under [`payload/Samsung/`](payload/Samsung/) originate from
